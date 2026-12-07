@@ -1,4 +1,7 @@
 # Ex-5-RECOGNITION-OF-THE-GRAMMAR-anb-where-n-10-USING-YACC
+# Name : JEEVITHA K
+# Register number : 21225040149
+# Date : 7.12.2026
 RECOGNITION OF THE GRAMMAR(anb where n>=10) USING YACC
 # Date:
 # Aim:
@@ -13,6 +16,72 @@ To write a YACC program to recognize the grammar anb where n>=10.
 7.	Compile these with the C compiler as gcc lex.yy.c y.tab.c
 8.	Enter a string as input and it is identified as valid or invalid.
 # PROGRAM:
+```
+erpr5_0149.l
+
+%{
+#include "expr5_0149.tab.h"
+%}
+
+%%
+a   { return A; }
+b   { return B; }
+\n  { return '\n'; }
+.   { return yytext[0]; }
+%%
+
+int yywrap() {
+    return 1;
+}
+
+expr5_0149.y
+
+
+%{
+#include <stdio.h>
+#include <stdlib.h>
+
+int count = 0;
+
+int yylex(void);
+void yyerror(const char *msg);
+%}
+
+%token A B
+
+%%
+start:
+    sequence B '\n' {
+        if (count >= 10) {
+            printf("Valid string: %d a's followed by b\n", count);
+        } else {
+            printf("Invalid: Less than 10 a's\n");
+        }
+        count = 0;
+    }
+    ;
+
+sequence:
+    A { count++; }
+  | sequence A { count++; }
+  ;
+%%
+
+int main() {
+    printf("Enter a string (a^n b where n >= 10):\n");
+    return yyparse();
+}
+
+void yyerror(const char *msg) {
+    printf("Syntax error: %s\n", msg);
+}
+
+
+```
 # OUTPUT
+
+<img width="987" height="516" alt="Screenshot 2026-12-07 114129" src="https://github.com/user-attachments/assets/a0f2d541-10c0-4ec6-b9c3-0d3cb064524d" />
+
+
 # RESULT
 The YACC program to recognize the grammar anb where n>=10 is executed successfully and the output is verified.
