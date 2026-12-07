@@ -3,7 +3,7 @@
 # Register number : 21225040149
 # Date : 7.12.2026
 RECOGNITION OF THE GRAMMAR(anb where n>=10) USING YACC
-# Date:
+
 # Aim:
 To write a YACC program to recognize the grammar anb where n>=10.
 # ALGORITHM
